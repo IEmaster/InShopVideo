@@ -28,7 +28,7 @@ Compiled against the current game API and passed its native permission scan, 174
 
 API: https://partner.steamgames.com/doc/api/ISteamHTMLSurface
 
-![Cover](https://raw.githubusercontent.com/IEmaster/InShopVideo/main/docs/cover.png)
+![Cover](https://raw.githubusercontent.com/IEmaster/InShopVideo/main/docs/cover-landscape.png)
 
 ## Project links
 
@@ -40,3 +40,9 @@ API: https://partner.steamgames.com/doc/api/ISteamHTMLSurface
 ## Build from source
 
 Install the Visual Studio C# compiler, then run `./build.ps1 -GamePath "<Probably Stolen installation>" -Tests` in PowerShell. Game assemblies are referenced locally and never redistributed. ZIP output is in `dist/`. Follow [RELEASING.md](https://github.com/IEmaster/InShopVideo/blob/main/RELEASING.md) to keep GitHub and the existing Workshop item synchronized.
+
+## Cover and gallery
+
+The main cover is 16:9 landscape. The original square artwork remains in the Workshop gallery. Artwork-only update; gameplay version unchanged.
+
+[Original square artwork](https://raw.githubusercontent.com/IEmaster/InShopVideo/main/docs/cover.png)

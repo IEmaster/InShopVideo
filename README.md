@@ -35,7 +35,7 @@
 
 接口文档：https://partner.steamgames.com/doc/api/ISteamHTMLSurface
 
-![Cover](https://raw.githubusercontent.com/IEmaster/InShopVideo/main/docs/cover.png)
+![Cover](https://raw.githubusercontent.com/IEmaster/InShopVideo/main/docs/cover-landscape.png)
 
 ## 项目链接
 
@@ -47,3 +47,9 @@
 ## 从源码构建
 
 安装 Visual Studio C# 编译工具，在 PowerShell 运行 `./build.ps1 -GamePath "你的Probably Stolen安装目录" -Tests`。构建引用本机游戏程序集，仓库不分发游戏程序集。安装包输出到 `dist/`。后续发布请按 [RELEASING.md](https://github.com/IEmaster/InShopVideo/blob/main/RELEASING.md) 同步 GitHub 和现有工坊条目。
+
+## 封面与图库
+
+主封面采用16:9横版；原正方形封面保留在工坊附加图片中。仅更新宣传图，游戏功能版本不变。
+
+[Original square artwork](https://raw.githubusercontent.com/IEmaster/InShopVideo/main/docs/cover.png)

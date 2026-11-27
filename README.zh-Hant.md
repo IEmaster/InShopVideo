@@ -30,7 +30,7 @@
 
 介面文件：https://partner.steamgames.com/doc/api/ISteamHTMLSurface
 
-![Cover](https://raw.githubusercontent.com/IEmaster/InShopVideo/main/docs/cover.png)
+![Cover](https://raw.githubusercontent.com/IEmaster/InShopVideo/main/docs/cover-landscape.png)
 
 ## 專案連結
 
@@ -42,3 +42,9 @@
 ## 從原始碼建置
 
 安裝 Visual Studio C# 編譯工具，在 PowerShell 執行 `./build.ps1 -GamePath "你的Probably Stolen安裝目錄" -Tests`。建置參照本機遊戲組件，倉庫不分發遊戲組件。ZIP輸出至 `dist/`。後續發布請依 [RELEASING.md](https://github.com/IEmaster/InShopVideo/blob/main/RELEASING.md) 同步GitHub與既有工坊項目。
+
+## 封面與圖庫
+
+主封面採用16:9橫版；原正方形封面保留於工坊附加圖片。僅更新宣傳圖，遊戲功能版本不變。
+
+[Original square artwork](https://raw.githubusercontent.com/IEmaster/InShopVideo/main/docs/cover.png)
