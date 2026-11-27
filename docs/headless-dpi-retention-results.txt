@@ -1,0 +1,7 @@
+Headless Steam HTML probe, 2026-11-27
+PAINT:1600x900 scale=1
+DPI:800x450 dpr=2
+CLICK:400,225 (physical pointer 800,450)
+RETAINED:12345:800x450 (same page state after background/show)
+Exit code: 0
+No visible browser or user input automation.

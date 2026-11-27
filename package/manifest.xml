@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModManifest>
+  <ID>in_shop_video_lounge</ID>
+  <Name>摸鱼一键毕业</Name>
+  <Author>IEmaster</Author>
+  <ModVersion>0.2.1</ModVersion>
+  <Description>店铺画面内的极简网页小窗，默认首页抖音，可打开任意HTTP/HTTPS网站。无标题栏、无快捷键，可拖动悬浮按钮展开或收起并保留当前页面。对称边距、4K/DPI缩放、网页交互和静音。需要通过Steam启动游戏。</Description>
+  <GameVersions><Version>0.46D</Version></GameVersions>
+  <Prerequisites />
+  <Assemblies><Assembly>InShopVideo.dll</Assembly></Assemblies>
+  <Capabilities><Capability>steam</Capability></Capabilities>
+</ModManifest>

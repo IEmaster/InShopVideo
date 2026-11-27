@@ -1,0 +1,21 @@
+[h1]In-Shop Video Lounge · 0.2.1[/h1]
+A minimal web browser inside your shop. Douyin is the default homepage; open any HTTP/HTTPS website in the address bar, including Bilibili. No external browser window or Steam Overlay.
+
+[h2]Features[/h2]
+[list]
+[*]Draggable floating launcher; no mod hotkeys.
+[*]Titleless window with only More and Hide. Drag the empty toolbar area to move; drag the small cyan bottom-right corner to resize.
+[*]More reveals address, Home, Back, Reload and Mute. Equal viewport side margins.
+[*]Hide/show keeps the same browser, current page and in-page progress. Hidden media uses Steam background pause; websites may require a click to resume.
+[*]Native screen-pixel rendering with DPI scaling, bounded to 3840×2160 and GPU texture limits.
+[*]Simplified Chinese, Traditional Chinese and English. Configurable 10–60 FPS cap.
+[/list]
+[h2]Requirements and limitations[/h2]
+Subscribe, enable the mod and restart when prompted. Launch through Steam and allow the steam capability. Uses Steam HTML Surface; no companion mod, WebView2 or extra browser installation. The game continues running while you watch. Website login, region, codec and stream-quality limitations still apply. Exact playback progress is not restored across game restarts.
+
+Test build: compiled against the current game API, native permission scan and 209 code checks passed. Headless DPI/click/page-retention probes passed. In-game visual and site-specific playback acceptance remains limited; do not interpret this as guaranteed support for every website.
+
+[url=https://github.com/IEmaster/InShopVideo]GitHub source & documentation[/url]
+[url=https://github.com/IEmaster/InShopVideo/releases/latest]Latest manual download[/url]
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3846742078]Steam Workshop[/url]
