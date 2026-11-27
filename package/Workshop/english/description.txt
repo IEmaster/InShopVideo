@@ -1,4 +1,4 @@
-[h1]In-Shop Video Lounge · 0.2.1[/h1]
+[h1]In-Shop Video Lounge - Watch Douyin and Videos In-Game · 0.2.1[/h1]
 A minimal web browser inside your shop. Douyin is the default homepage; open any HTTP/HTTPS website in the address bar, including Bilibili. No external browser window or Steam Overlay.
 
 [h2]Features[/h2]

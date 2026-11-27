@@ -1,4 +1,4 @@
-﻿# In-Shop Video Lounge · Test build 0.2.1
+﻿# In-Shop Video Lounge - Watch Douyin and Videos In-Game · Test build 0.2.1
 
 Browse websites and watch video inside a draggable game window. Douyin is the default homepage. Any HTTP/HTTPS website is accepted, including custom ports and bare domain names. No additional browser installation is required.
 
