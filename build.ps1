@@ -21,12 +21,17 @@ $previousGamePath=$env:PROBABLY_STOLEN_PATH
 try {
  $env:PROBABLY_STOLEN_PATH=$GamePath
  New-Item -ItemType Directory -Path artifacts,dist -Force | Out-Null
- $references=@('Assembly-CSharp','Assembly-CSharp-firstpass','UnityEngine.CoreModule','UnityEngine.InputLegacyModule','UnityEngine.TextRenderingModule','UnityEngine.UIModule','UnityEngine.UI','Unity.TextMeshPro','Unity.Localization','0Harmony','com.rlabrecque.steamworks.net','netstandard') | ForEach-Object { '/r:'+(Join-Path $managed ($_+'.dll')) }
+ $references=@('Assembly-CSharp','Assembly-CSharp-firstpass','UnityEngine.CoreModule','UnityEngine.InputLegacyModule','UnityEngine.TextRenderingModule','UnityEngine.UIModule','UnityEngine.UI','Unity.TextMeshPro','Unity.Localization','Unity.ResourceManager','0Harmony','com.rlabrecque.steamworks.net','netstandard') | ForEach-Object { '/r:'+(Join-Path $managed ($_+'.dll')) }
  $sources=@(Get-ChildItem src -Filter '*.cs' -File | ForEach-Object FullName)
  & $CompilerPath /nologo /target:library /optimize+ /out:package/InShopVideo.dll @references @sources
  if($LASTEXITCODE){throw 'Compilation failed'}
  & ./tools/scan.ps1 -GamePath $GamePath > artifacts/native-scan.txt
  if($Tests){
+  & $CompilerPath /nologo /target:exe /out:artifacts/language-tests.exe src/GameLanguage.cs src/InShopVideoText.cs tests/TestLanguageStartup.cs
+  if($LASTEXITCODE){throw 'Language test compilation failed'}
+  & ./artifacts/language-tests.exe > artifacts/language-tests.txt
+  if($LASTEXITCODE){throw 'Language startup tests failed'}
+  Get-Content artifacts/language-tests.txt -Tail 1
   & $CompilerPath /nologo /target:exe /out:artifacts/video-tests.exe src/InShopVideoRules.cs tests/TestInShopVideoRules.cs
   if($LASTEXITCODE){throw 'Rules test compilation failed'}
   & ./artifacts/video-tests.exe > artifacts/video-tests.txt
@@ -34,7 +39,7 @@ try {
   & ./tests/native-contract.ps1 > artifacts/native-contract-tests.txt
   Get-Content artifacts/video-tests.txt,artifacts/native-contract-tests.txt | Select-String '^TOTAL'
  }
- [xml]$manifest=Get-Content package/manifest.xml -Raw
+ [xml]$manifest=Get-Content package/manifest.xml -Raw -Encoding UTF8
  $zip=Join-Path $root ('dist/InShopVideo-'+$manifest.ModManifest.ModVersion+'.zip')
  Compress-Archive -Path package/* -DestinationPath $zip -Force
  Write-Output ('Built '+$zip)

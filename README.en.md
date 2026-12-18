@@ -1,4 +1,8 @@
-﻿# In-Shop Video Lounge - Watch Douyin and Videos In-Game · Test build 0.2.1
+﻿# In-Shop Video Lounge - Watch Douyin and Videos In-Game · Test build 0.2.2
+
+**Updated for game version 1.0.1.5**
+
+In Auto mode the window remembers the game's language and updates it when you switch languages. This avoids querying Unity every frame. Manual language choices work independently. Existing saves remain compatible.
 
 Browse websites and watch video inside a draggable game window. Douyin is the default homepage. Any HTTP/HTTPS website is accepted, including custom ports and bare domain names. No additional browser installation is required.
 
@@ -24,7 +28,7 @@ Window interaction blocks input from reaching shop actions. Video viewing does n
 
 ## Validation
 
-Compiled against the current game API and passed its native permission scan, 174 rules checks and 35 compiled runtime contract checks. A headless Steam probe confirmed a 1600×900 frame with 800×450 CSS layout at DPR 2, accurate pointer mapping, and page-state retention after hide/show without navigation. No game windows or user input were controlled. Actual 4K game visuals, floating-button dragging and website-specific playback still need manual in-game acceptance; this is a test build.
+Tests cover window behavior, game APIs and language initialization. An earlier headless Steam test confirmed a 1600×900 frame with 800×450 CSS layout at DPR 2, accurate pointer mapping, and page-state retention after hide/show without navigation. No game windows or user input were controlled. Actual 4K game visuals, floating-button dragging and website-specific playback still need manual in-game acceptance; this is a test build.
 
 API: https://partner.steamgames.com/doc/api/ISteamHTMLSurface
 
@@ -43,6 +47,6 @@ Install the Visual Studio C# compiler, then run `./build.ps1 -GamePath "<Probabl
 
 ## Cover and gallery
 
-The main cover is 16:9 landscape. The original square artwork remains in the Workshop gallery. Artwork-only update; gameplay version unchanged.
+The main cover is 16:9 landscape. The original square artwork remains in the Workshop gallery.
 
 [Original square artwork](https://raw.githubusercontent.com/IEmaster/InShopVideo/main/docs/cover.png)

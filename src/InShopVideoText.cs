@@ -8,9 +8,9 @@ namespace InShopVideo
             if (code == "English") return english;
             if (code == "繁體中文") return traditional;
             if (code == "简体中文") return simplified;
-            code = (LocHelper.GetCurrentLocaleCode() ?? "").ToLowerInvariant();
-            if (code.Contains("hant") || code == "zh-tw" || code == "zh-hk") return traditional;
-            return code.StartsWith("zh") ? simplified : english;
+            code = GameLanguage.Code.Replace('_', '-').ToLowerInvariant();
+            if (code.Contains("hant") || code == "zh-tw" || code == "zh-hk" || code == "zh-mo" || code == "tchinese") return traditional;
+            return code.StartsWith("zh") || code == "schinese" ? simplified : english;
         }
         internal static string Title { get { return Get("摸鱼一键毕业", "摸魚一鍵畢業", "In-Shop Video Lounge"); } }
     }

@@ -16,8 +16,8 @@ namespace InShopVideo
             ModHook.OnGameLoadedInit += Runtime.SceneLoading;
             ModHook.OnGameLoadedLate += Runtime.SceneReady;
         }
-        public void OnEnable() { Runtime.Enabled = true; Runtime.EnsureRunner(); }
-        public void OnDisable() { Runtime.Enabled = false; Runtime.Close(); Runtime.StopRunner(); }
+        public void OnEnable() { Runtime.Enabled = true; Runtime.FollowLanguage(); Runtime.EnsureRunner(); }
+        public void OnDisable() { Runtime.Enabled = false; GameLanguage.Stop(); Runtime.Close(); Runtime.StopRunner(); }
     }
 
     internal static class Runtime
@@ -37,10 +37,15 @@ namespace InShopVideo
         internal static Browser Surface;
         internal static bool BlockedLastFrame;
         internal static string T(string s, string t, string e) { return Text.Get(s, t, e); }
+        internal static void FollowLanguage()
+        {
+            GameLanguage.Follow(Enabled && Language.Value == "Auto", null);
+        }
         internal static void Configure()
         {
             var config = ModConfig.For(Id);
             Language = config.Define("language", "Auto", "Language / 语言", () => "Language / 语言 / 語言", new[] { "Auto", "简体中文", "繁體中文", "English" }, null, false);
+            Language.OnChanged += _ => FollowLanguage();
             Fps = config.Define("fps", 30, "Video", () => T("画面刷新上限", "畫面更新上限", "Maximum redraw rate"), 10, 60, null, false);
             Width = config.Define("width", 800, "Layout", () => "Width", Rules.MinWidth, Rules.MaxWidth, null, false);
             Height = config.Define("height", 450, "Layout", () => "Height", Rules.MinHeight, Rules.MaxHeight, null, false);
